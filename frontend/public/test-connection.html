@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Database Connection - Husky Ride Share</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.0/dist/cerulean/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">🐺 Husky Ride Share</a>
+            <a class="nav-link text-light" href="index.html">← Back to Home</a>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <h2 class="mb-4">Database Connection Test</h2>
+                <p class="text-muted">Test if your Oracle database is configured correctly</p>
+                
+                <div class="card">
+                    <div class="card-body">
+                        <button id="testBtn" class="btn btn-primary">Test Connection</button>
+                        <div id="loading" class="mt-3" style="display: none;">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Testing...</span>
+                            </div>
+                        </div>
+                        <div id="results" class="mt-4"></div>
+                    </div>
+                </div>
+
+                <div class="card mt-4">
+                    <div class="card-header bg-info text-white">
+                        <h5>Configuration Help</h5>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>To fix connection errors:</strong></p>
+                        <ol>
+                            <li>Edit <code>backend/dbConfig.js</code></li>
+                            <li>Update the <code>user</code>, <code>password</code>, and <code>connectString</code></li>
+                            <li>Make sure you've run <code>Group8_PhaseII.sql</code> in your Oracle database</li>
+                            <li>Restart the server: <code>npm start</code></li>
+                        </ol>
+                        <p class="mt-3"><strong>See <code>QUICK_FIX.md</code> for detailed instructions.</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('testBtn').addEventListener('click', async () => {
+            const loadingDiv = document.getElementById('loading');
+            const resultsDiv = document.getElementById('results');
+            
+            loadingDiv.style.display = 'block';
+            resultsDiv.innerHTML = '';
+
+            try {
+                const response = await fetch('/api/test-connection');
+                const data = await response.json();
+
+                if (data.success) {
+                    resultsDiv.innerHTML = `
+                        <div class="alert alert-success">
+                            <h4>✅ Connection Successful!</h4>
+                            <p>${data.message}</p>
+                            <p class="mt-3">Your Oracle database is configured correctly. You can now use all the query interfaces.</p>
+                        </div>
+                    `;
+                } else {
+                    resultsDiv.innerHTML = `
+                        <div class="alert alert-danger">
+                            <h4>❌ Connection Failed</h4>
+                            <p><strong>Error:</strong> ${data.error}</p>
+                            <p class="mt-3"><strong>What to do:</strong></p>
+                            <ol>
+                                <li>Edit <code>backend/dbConfig.js</code> and set your Oracle credentials</li>
+                                <li>Make sure Oracle database is running</li>
+                                <li>Verify connection string is correct</li>
+                                <li>See <code>QUICK_FIX.md</code> for help</li>
+                            </ol>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                resultsDiv.innerHTML = `
+                    <div class="alert alert-danger">
+                        <h4>Error</h4>
+                        <p>Failed to test connection: ${error.message}</p>
+                    </div>
+                `;
+            } finally {
+                loadingDiv.style.display = 'none';
+            }
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

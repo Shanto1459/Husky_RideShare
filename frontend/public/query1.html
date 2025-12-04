@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Rides - Husky Ride Share</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.0/dist/cerulean/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">🐺 Husky Ride Share</a>
+            <a class="nav-link text-light" href="index.html">← Back to Home</a>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <h2 class="mb-4">Find Available Rides</h2>
+                <p class="text-muted">Search for available ride offers by zone and date</p>
+                
+                <div class="card">
+                    <div class="card-body">
+                        <form action="/api/query1" method="POST">
+                            <div class="mb-3">
+                                <label for="pickup" class="form-label">Pickup Location</label>
+                                <select class="form-select" id="pickup" name="pickup" required>
+                                    <option value="Federal Way TC">Federal Way TC</option>
+                                    <option value="Kent P&R">Kent P&R</option>
+                                    <option value="Puyallup Station">Puyallup Station</option>
+                                    <option value="Tacoma Dome">Tacoma Dome</option>
+                                    <option value="Downtown Seattle">Downtown Seattle</option>
+                                    <option value="Lakewood">Lakewood</option>
+                                    <option value="Auburn Station">Auburn Station</option>
+                                    <option value="Gig Harbor P&R">Gig Harbor P&R</option>
+                                    <option value="Fife">Fife</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="dropoff" class="form-label">Dropoff Location</label>
+                                <select class="form-select" id="dropoff" name="dropoff" required>
+                                    <option value="UW Tacoma">UW Tacoma</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="rideDate" class="form-label">Ride Date</label>
+                                <input type="date" class="form-control" id="rideDate" name="rideDate" 
+                                       min="" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Search Rides</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="results" class="mt-4"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Set minimum date to today
+        document.getElementById('rideDate').min = new Date().toISOString().split('T')[0];
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

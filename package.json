@@ -1,0 +1,23 @@
+{
+  "name": "husky-rideshare",
+  "version": "1.0.0",
+  "description": "UW Tacoma Ride Sharing Platform",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js"
+  },
+  "keywords": ["rideshare", "carpool", "uw-tacoma"],
+  "author": "Shanto",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "oracledb": "^6.0.3",
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}
+
